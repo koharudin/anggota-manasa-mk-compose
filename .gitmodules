@@ -1,0 +1,8 @@
+[submodule "be"]
+	path = be
+	url = https://github.com/koharudin/anggota-manasa-be-mk-compose.git
+	branch = test
+[submodule "fe"]
+	path = fe
+	url = https://github.com/koharudin/anggota-manasa-fe-mk-compose.git
+	branch = test

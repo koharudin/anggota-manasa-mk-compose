@@ -1,0 +1,20 @@
+services:
+  fe:
+    tty: true
+    build: 
+      context: .
+      dockerfile: local.fe.Dockerfile
+    volumes:
+    - ./fe/package:/app
+    ports:
+    - 84:3000
+  be:
+    build: 
+      context: .
+      dockerfile: local.be.Dockerfile
+    volumes:
+    - ./be/public:/var/www/html
+    - ./be:/var/www
+    ports:
+    - 83:80
+    command: ["/bin/bash", "-c","chown www-data:www-data -R /var/www && apache2-foreground"]
